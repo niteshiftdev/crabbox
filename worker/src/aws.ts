@@ -1178,7 +1178,9 @@ export class EC2SpotClient {
         params["NetworkInterface.1.AssociatePublicIpAddress"] = "true";
         params["NetworkInterface.1.DeleteOnTermination"] = "true";
         params["NetworkInterface.1.DeviceIndex"] = "0";
-        params["NetworkInterface.1.GroupSet.1"] = securityGroupID;
+        // EC2 Query API takes SecurityGroupId here; GroupSet is only the
+        // response field name and RunInstances rejects it as a parameter.
+        params["NetworkInterface.1.SecurityGroupId.1"] = securityGroupID;
         params["NetworkInterface.1.SubnetId"] = subnetID;
       } else {
         params["SecurityGroupId.1"] = securityGroupID;
